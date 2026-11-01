@@ -66,7 +66,7 @@ void print_special_numbers(struct Logger *logger) {
     logger->vtable->print_u16(logger, 314);
     logger->vtable->print_u32(logger, 6174);
     logger->vtable->print_u64(logger, 142857);
-} 
+}
 
 int main(void) {
     struct Logger logger_pt = {

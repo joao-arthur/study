@@ -2,4 +2,4 @@
 
 - Alignment
 - Tail padding
-- Member padding
+- Struct member padding

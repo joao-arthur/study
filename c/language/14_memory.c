@@ -3,9 +3,9 @@
 #include <stdlib.h>
 
 struct Nums {
-  uint8_t num8;
-  uint16_t num16;
-  uint32_t num32;
+    uint8_t num8;
+    uint16_t num16;
+    uint32_t num32;
 };
 
 static size_t SIZE = 8;
