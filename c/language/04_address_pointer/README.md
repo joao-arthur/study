@@ -1,4 +1,4 @@
-# 03 - Pointer addresses
+# 04 - Pointer addresses
 
 - Address pointer
 - Relative address distance
