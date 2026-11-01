@@ -1,6 +1,6 @@
 CC := cc
 CFLAGS := -std=c23 -Wall -Wextra -Wpedantic
-TARGET := struct
+TARGET := main
 
 .PHONY: all run clean
 

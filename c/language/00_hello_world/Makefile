@@ -1,6 +1,6 @@
 CC := cc
 CFLAGS := -std=c23 -Wall -Wextra -Wpedantic
-TARGET := hello_world
+TARGET := main
 
 .PHONY: all run clean
 

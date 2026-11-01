@@ -1,6 +1,6 @@
 # 03 - Pointer addresses
 
-- Address Pointer
+- Address pointer
 - Relative address distance
 - Pointer arithmetic
 - Index access vs. pointer arithmetic
