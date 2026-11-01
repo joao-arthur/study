@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <limits.h>
 #include <stdint.h>
-#include <float.h>
 #include <stdlib.h>
  
 int main(void) {
@@ -28,6 +27,5 @@ int main(void) {
     printf("wchar_t: [%d, %d]\n", WCHAR_MIN, WCHAR_MAX);
     printf("size_t: [0, %zu]\n", SIZE_MAX);
     printf("wint_t: [%u, %u]\n", WINT_MIN, WINT_MAX);
-
     return EXIT_SUCCESS;
 }

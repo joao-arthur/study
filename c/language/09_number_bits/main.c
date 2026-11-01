@@ -1,9 +1,5 @@
-/*
- * Int representation
- */
 #include <stdio.h>
 #include <stdlib.h>
-#include <stdbool.h>
 #include <stdint.h>
 
 void int_to_bool_array(int8_t num, bool bits[8]) {
@@ -25,14 +21,15 @@ int main(void) {
     bool bits1[8];
     bool bits2[8];
     bool bits3[8];
-
-    for (uint i = 0; i < 20; i++) {
+    fputs("Since C23 bool is a basic type\n", stdout);
+    fputs("Since C23 two's complement is required for signed types\n\n", stdout);
+    for (int8_t i = 0; i < 20; i++) {
         i8 += 1;
         int_to_bool_array(i8, bits1);
         int_to_bool_array(~i8, bits2);
         int_to_bool_array(-i8, bits3);
         printf(
-            "%d = %d%d%d%d %d%d%d%d    ~ %d = %d%d%d%d %d%d%d%d    - %d = %d%d%d%d %d%d%d%d\n",
+            "%+d = %d%d%d%d %d%d%d%d    ~ %+d = %d%d%d%d %d%d%d%d    - %+d = %d%d%d%d %d%d%d%d\n",
             i8,
             bits1[0], bits1[1], bits1[2], bits1[3], bits1[4], bits1[5], bits1[6], bits1[7],
             ~i8,

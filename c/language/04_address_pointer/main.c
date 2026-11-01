@@ -23,7 +23,7 @@ int main(void) {
         { .addr = addr_i32, .name = { 'i', '3', '2', '\0' } },
         { .addr = addr_i64, .name = { 'i', '6', '4', '\0' } },
     };
-    fputs("We can calculate the relative position of memory addresses\n\n", stdout);
+    fputs("The relative position of memory addresses can be calculated\n\n", stdout);
     for (int i = 1; i < 5; i++) {
         struct IntDesc *curr = descriptors + i;
         struct IntDesc prev = descriptors[i - 1];
@@ -34,7 +34,7 @@ int main(void) {
             return EXIT_FAILURE;
         }
     }
-    fputs("\nArrays are contiguous in memory, as we can check\n\n", stdout);
+    fputs("\nArrays are contiguous in memory\n\n", stdout);
     char chars[11];
     for (int i = 0; i < 5; i++) {
         *(chars + i) = '0' + i;
