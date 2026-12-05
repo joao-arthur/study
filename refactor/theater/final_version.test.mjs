@@ -82,6 +82,8 @@ import {
     AS_LIKE_38,
     AS_LIKE_39,
 } from './mock.mjs';
+import invoicesJSON from './invoices.json' with { type: "json" };
+import playsJSON from './plays.json' with { type: "json" };
 import {
     tragedyEarnings,
     comedyEarnings,
@@ -89,11 +91,9 @@ import {
     comedyOwings,
     formatStatement,
     formatStatementsApp
-} from "./version_1.mjs";
-import invoicesJSON from './invoices.json' with { type: "json" };
-import playsJSON from './plays.json' with { type: "json" };
+} from "./final_version.mjs";
 
-test("Version 1 - tragedyEarnings", () => {
+test("Final Version - tragedyEarnings", () => {
     assert.strictEqual(tragedyEarnings(HAMLET_0), 0);
     assert.strictEqual(tragedyEarnings(HAMLET_1), 0);
     assert.strictEqual(tragedyEarnings(HAMLET_2), 0);
@@ -136,7 +136,7 @@ test("Version 1 - tragedyEarnings", () => {
     assert.strictEqual(tragedyEarnings(HAMLET_39), 9);
 });
 
-test("Version 1 - comedyEarnings", () => {
+test("Final Version - comedyEarnings", () => {
     assert.strictEqual(comedyEarnings(AS_LIKE_0), 0);
     assert.strictEqual(comedyEarnings(AS_LIKE_1), 0);
     assert.strictEqual(comedyEarnings(AS_LIKE_2), 0);
@@ -179,7 +179,7 @@ test("Version 1 - comedyEarnings", () => {
     assert.strictEqual(comedyEarnings(AS_LIKE_39), 16);
 });
 
-test("Version 1 - tragedyOwings", () => {
+test("Final Version - tragedyOwings", () => {
     assert.strictEqual(tragedyOwings(HAMLET_0), 40_000);
     assert.strictEqual(tragedyOwings(HAMLET_1), 40_000);
     assert.strictEqual(tragedyOwings(HAMLET_2), 40_000);
@@ -222,7 +222,7 @@ test("Version 1 - tragedyOwings", () => {
     assert.strictEqual(tragedyOwings(HAMLET_39), 49_000);
 });
 
-test("Version 1 - comedyOwings", () => {
+test("Final Version - comedyOwings", () => {
     assert.strictEqual(comedyOwings(AS_LIKE_0), 30_000);
     assert.strictEqual(comedyOwings(AS_LIKE_1), 30_300);
     assert.strictEqual(comedyOwings(AS_LIKE_2), 30_600);
@@ -265,7 +265,7 @@ test("Version 1 - comedyOwings", () => {
     assert.strictEqual(comedyOwings(AS_LIKE_39), 61_200);
 });
 
-test("Version 1 - formatStatement", () => {
+test("Final Version - formatStatement", () => {
     assert.deepEqual(
         formatStatement(
             {
@@ -303,7 +303,7 @@ test("Version 1 - formatStatement", () => {
     );
 });
 
-test("Version 1 - formatStatementsApp", () => {
+test("Final Version - formatStatementsApp", () => {
     assert.deepEqual(
         formatStatementsApp(),
         "Statement for BigCo\n"+

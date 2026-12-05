@@ -1,8 +1,8 @@
 import assert from "node:assert";
 import test from "node:test";
-import { formatStatementsApp } from "./version_initial.mjs";
+import { formatStatementsApp } from "./initial_version.mjs";
 
-test("Version Initial - formatStatementsApp", () => {
+test("Initial Version - formatStatementsApp", () => {
     assert.deepEqual(
         formatStatementsApp(),
         "Statement for BigCo\n"+
