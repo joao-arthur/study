@@ -89,8 +89,9 @@ import {
     comedyEarnings,
     tragedyOwings,
     comedyOwings,
-    formatStatement,
-    formatStatementsApp
+    calcInvoiceDetails,
+    formatStatementPlainText,
+    formatStatementsPlainTextApp
 } from "./final_version.mjs";
 
 test("Final Version - tragedyEarnings", () => {
@@ -265,9 +266,76 @@ test("Final Version - comedyOwings", () => {
     assert.strictEqual(comedyOwings(AS_LIKE_39), 61_200);
 });
 
-test("Final Version - formatStatement", () => {
+test("Final Version - calcInvoiceDetails", () => {
     assert.deepEqual(
-        formatStatement(
+        calcInvoiceDetails(
+            {
+                "customer": "Strange guy",
+                "performances": [
+                    { "playID": "schmunguss", "audience": 55 },
+                ]
+            },
+            playsJSON
+        ),
+        [{ type: "err", error: "Unknown performance: schmunguss"}]
+    );
+    assert.deepEqual(
+        calcInvoiceDetails(
+            {
+                "customer": "Strange guy",
+                "performances": [
+                    { "playID": "godot", "audience": 99 },
+                ]
+            },
+            {
+                "godot": { "name": "Waiting for Godot", "type": "tragicomedy" },
+            }
+        ),
+        [{ type: "err", error: "Unknown play type: tragicomedy" }]
+    );
+    assert.deepEqual(
+        calcInvoiceDetails(invoicesJSON[0], playsJSON),
+        [
+            {
+                type: "ok",
+                value: {
+                    playId: "hamlet",
+                    playName: "Hamlet",
+                    playType: "tragedy",
+                    audience: 55,
+                    earnings: 25,
+                    owings: 65_000
+                 }
+            },
+            {
+                type: "ok",
+                value: {
+                    playId: "as-like",
+                    playName: "As You Like It",
+                    playType: "comedy",
+                    audience: 35,
+                    earnings: 12,
+                    owings: 58_000
+                }
+            },
+            {
+                type: "ok",
+                value: {
+                    playId: "othello",
+                    playName: "Othello",
+                    playType: "tragedy",
+                    audience: 40,
+                    earnings: 10,
+                    owings: 50_000
+                }
+            },
+        ]
+    );
+});
+
+test("Final Version - formatStatementPlainText", () => {
+    assert.deepEqual(
+        formatStatementPlainText(
             {
                 "customer": "Strange guy",
                 "performances": [
@@ -279,7 +347,7 @@ test("Final Version - formatStatement", () => {
         "Unknown performance: schmunguss"
     );
     assert.deepEqual(
-        formatStatement(
+        formatStatementPlainText(
             {
                 "customer": "Strange guy",
                 "performances": [
@@ -293,7 +361,7 @@ test("Final Version - formatStatement", () => {
         "Unknown play type: tragicomedy"
     );
     assert.deepEqual(
-        formatStatementsApp(invoicesJSON[0], playsJSON),
+        formatStatementPlainText(invoicesJSON[0], playsJSON),
         "Statement for BigCo\n"+
         "  Hamlet: $650.00 (55 seats)\n"+
         "  As You Like It: $580.00 (35 seats)\n"+
@@ -303,9 +371,9 @@ test("Final Version - formatStatement", () => {
     );
 });
 
-test("Final Version - formatStatementsApp", () => {
+test("Final Version - formatStatementsPlainTextApp", () => {
     assert.deepEqual(
-        formatStatementsApp(),
+        formatStatementsPlainTextApp(),
         "Statement for BigCo\n"+
         "  Hamlet: $650.00 (55 seats)\n"+
         "  As You Like It: $580.00 (35 seats)\n"+

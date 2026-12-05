@@ -35,8 +35,8 @@ export function comedyOwings(performance) {
 }
 
 const PLAY_TYPE_DESCRIPTOR = {
-    tragedy: { earning: tragedyEarnings, owings: tragedyOwings },
-    comedy: { earning: comedyEarnings, owings: comedyOwings }
+    tragedy: { earnings: tragedyEarnings, owings: tragedyOwings },
+    comedy: { earnings: comedyEarnings, owings: comedyOwings }
 }
 
 const FORMAT_USD = new Intl.NumberFormat(
@@ -49,8 +49,8 @@ const FORMAT_USD = new Intl.NumberFormat(
  * @param { { readonly customer: string; readonly performances: readonly { readonly playID: string; readonly audience: number }[]} } invoice 
  * @param { { readonly [name: string]: { readonly name: string; type: string; } } } plays 
  */
-export function formatStatement(invoice, plays) {
-    const performancesInfoResult = invoice.performances.map(performance => {
+export function calcInvoiceDetails(invoice, plays) {
+    return invoice.performances.map(performance => {
         const play = plays[performance.playID];
         if (!play) {
             return { type: "err", error: `Unknown performance: ${performance.playID}` };
@@ -59,8 +59,27 @@ export function formatStatement(invoice, plays) {
         if (!playDescriptor) {
             return { type: "err", error: `Unknown play type: ${play.type}` };
         }
-        return { type: "ok", value: { performance, play, playDescriptor } };
+        return {
+            type: "ok",
+            value: {
+                playId: performance.playID,
+                playName: play.name,
+                playType: play.type,
+                audience: performance.audience,
+                earnings: playDescriptor.earnings(performance),
+                owings: playDescriptor.owings(performance),
+            }
+        };
     });
+}
+
+/**
+ * 
+ * @param { { readonly customer: string; readonly performances: readonly { readonly playID: string; readonly audience: number }[]} } invoice 
+ * @param { { readonly [name: string]: { readonly name: string; type: string; } } } plays 
+ */
+export function formatStatementPlainText(invoice, plays) {
+    const performancesInfoResult = calcInvoiceDetails(invoice, plays);
     let firstErr = performancesInfoResult.find(res => res.type === "err");
     if (firstErr) {
         return firstErr.error;
@@ -68,26 +87,17 @@ export function formatStatement(invoice, plays) {
     const performancesInfo = performancesInfoResult
         .filter(res => res.type === "ok")
         .map(res => res.value);
-    let performancesOwings = performancesInfo
-        .map(info => info.playDescriptor.owings(info.performance, plays))
-        .reduce((prev, curr) => prev + curr, 0);
-    let performancesEarnings = performancesInfo
-        .map(info => info.playDescriptor.earning(info.performance, plays))
-        .reduce((prev, curr) => prev + curr, 0);
     return [
        `Statement for ${invoice.customer}`,
         ...performancesInfo.map(info => {
-            const name = info.play.name;
-            const owings = info.playDescriptor.owings(info.performance, plays);
-            const audience = info.performance.audience;
-            return `  ${name}: ${FORMAT_USD.format(owings / 100)} (${audience} seats)`;
+            return `  ${info.playName}: ${FORMAT_USD.format(info.owings / 100)} (${info.audience} seats)`;
         }),
-        `Amount owed is ${FORMAT_USD.format(performancesOwings / 100)}`,
-        `You earned ${performancesEarnings} credits`,
+        `Amount owed is ${FORMAT_USD.format(performancesInfo.reduce((prev, curr) => prev + curr.owings, 0) / 100)}`,
+        `You earned ${performancesInfo.reduce((prev, curr) => prev + curr.earnings, 0)} credits`,
     ]
         .join("\n") + "\n";
 }
 
-export function formatStatementsApp() {
-    return invoicesJSON.map(invoice => formatStatement(invoice, playsJSON)).join("\n");
+export function formatStatementsPlainTextApp() {
+    return invoicesJSON.map(invoice => formatStatementPlainText(invoice, playsJSON)).join("\n");
 }
