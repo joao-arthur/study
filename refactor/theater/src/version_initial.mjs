@@ -49,6 +49,6 @@ function statement(invoice, plays) {
     return result;
 }
 
-for (let invoice of invoicesJSON) {
-    console.log(statement(invoice, playsJSON));
+export function formatStatementsApp() {
+    return invoicesJSON.map(invoice => statement(invoice, playsJSON)).join("\n");
 }
