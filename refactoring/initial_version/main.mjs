@@ -1,5 +1,5 @@
-import invoicesJSON from './invoices.json' with { type: "json" };
-import playsJSON from './plays.json' with { type: "json" };
+import invoicesJSON from "../assets/invoices.json" with { type: "json" };
+import playsJSON from "../assets/plays.json" with { type: "json" };
 
 /**
  * 

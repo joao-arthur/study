@@ -81,9 +81,9 @@ import {
     AS_LIKE_37,
     AS_LIKE_38,
     AS_LIKE_39,
-} from './mock.mjs';
-import invoicesJSON from './invoices.json' with { type: "json" };
-import playsJSON from './plays.json' with { type: "json" };
+} from "../assets/mock.mjs";
+import invoicesJSON from "../assets/invoices.json" with { type: "json" };
+import playsJSON from "../assets/plays.json" with { type: "json" };
 import {
     tragedyEarnings,
     comedyEarnings,
@@ -92,7 +92,7 @@ import {
     calcInvoiceDetails,
     formatStatementPlainText,
     formatStatementsPlainTextApp
-} from "./final_version.mjs";
+} from "./main.mjs";
 
 test("Final Version - tragedyEarnings", () => {
     assert.strictEqual(tragedyEarnings(HAMLET_0), 0);

@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import test from "node:test";
-import { formatStatementsApp } from "./initial_version.mjs";
+import { formatStatementsApp } from "./main.mjs";
 
 test("Initial Version - formatStatementsApp", () => {
     assert.deepEqual(
