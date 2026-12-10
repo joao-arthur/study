@@ -28,7 +28,7 @@ test("Final Version - calcInvoiceDetails", () => {
                 ]
             },
             {
-                "godot": { name: "Waiting for Godot", type: "tragicomedy" },
+                godot: { name: "Waiting for Godot", type: "tragicomedy" },
             }
         ),
         [{ type: "err", error: "Unknown play type: tragicomedy" }]
