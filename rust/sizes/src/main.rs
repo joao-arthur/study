@@ -1,5 +1,18 @@
 use std::mem::size_of;
 
+struct AlignedStruct {
+    pub u64_value: u64,
+    pub u32_value: u32,
+    pub u16_value: u16,
+    pub u8_value: u8,
+}
+
+struct UnalignedStruct {
+    pub u8_value: u8,
+    pub u64_value: u64,
+    pub u16_value: u16,
+    pub u32_value: u32,
+}
 
 fn print_bytes<T>(value: &T) {
     let ptr = value as *const T as *const u8;
@@ -81,9 +94,16 @@ fn main() {
     let none: Option<u64> = None;
     let some: Option<u64> = Some(42);
 
-    print!("None:     ");
+    print!("None bytes:     ");
     print_bytes(&none);
 
-    print!("Some(42): ");
+    print!("Some(42) bytes: ");
     print_bytes(&some);
+
+    println!("\n\nBy default, the alignment is managed by rust\n");
+    println!("aligned      {} bytes", size_of::<AlignedStruct>());
+    println!("unaligned    {} bytes", size_of::<UnalignedStruct>());
+
+
+
 }
