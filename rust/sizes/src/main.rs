@@ -103,7 +103,4 @@ fn main() {
     println!("\n\nBy default, the alignment is managed by rust\n");
     println!("aligned      {} bytes", size_of::<AlignedStruct>());
     println!("unaligned    {} bytes", size_of::<UnalignedStruct>());
-
-
-
 }

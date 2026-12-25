@@ -1,13 +1,13 @@
 use std::time::Instant;
 
-fn main() {
+pub fn search_primes_table() {
     let verified_multiples = [
         true, false, false, false, false, false, true, false, false, false, true, false, true,
         false, false, false, true, false, true, false, false, false, true, false, false, false,
         false, false, true, false,
     ];
-    let size = 10_000_000;
-    let mut primes = Vec::with_capacity(size);
+    let size = 2_000_000;
+    let mut primes = Vec::<usize>::with_capacity(size);
     primes.extend_from_slice(&[2, 3, 5, 7, 11, 13, 17, 19, 23, 29]);
     let mut index = 10;
     let mut verified_multiple_index = 29;

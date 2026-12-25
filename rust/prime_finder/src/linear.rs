@@ -1,10 +1,10 @@
 use std::time::Instant;
 
-fn main() {
+pub fn search_primes_linear() {
     let mut current_analized = 2;
-    let size = 50_000;
+    let size = 30_000;
     let mut index = 0;
-    let mut primes = vec![0; size];
+    let mut primes = vec![0usize; size];
     let start_time = Instant::now();
     while index < size {
         let mut is_prime = true;
