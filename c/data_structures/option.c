@@ -1,3 +1,7 @@
+/**
+ * Option: A possible implementation of Rust `Option<u8>` data structure.
+ * An implementation of `Option<T>` would require macros.
+ */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

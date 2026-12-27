@@ -1,3 +1,9 @@
+/**
+ * - Address pointer
+ * - Relative address distance
+ * - Pointer arithmetic
+ * - Index access vs. pointer arithmetic
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>

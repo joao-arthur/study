@@ -1,3 +1,7 @@
+/**
+ * Dynamic Dispatch: It consists of assigning a function to a data structure.
+ * Therefore, the same interface allows multiple implementations.
+ */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

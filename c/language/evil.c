@@ -1,3 +1,13 @@
+/**
+ * Evil C
+ * - Modify const value
+ * - -UINT_MAX
+ * - -ULONG_MAX
+ * - -ULLONG_MAX
+ * - -INT_MIN
+ * - -LONG_MIN
+ * - -LLONG_MIN
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <limits.h>

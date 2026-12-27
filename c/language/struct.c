@@ -1,3 +1,4 @@
+/** struct (alignas, typedef, union) */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

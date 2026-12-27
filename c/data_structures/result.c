@@ -1,3 +1,7 @@
+/**
+ * Result: A possible implementation of Rust `Result<u8, char*>` data structure.
+ * An implementation of `Result<T, E>` would require macros.
+ */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

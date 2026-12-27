@@ -1,3 +1,4 @@
+/** Function pointers, function pointers arrays */
 #include <stdio.h>
 #include <stdlib.h>
 
