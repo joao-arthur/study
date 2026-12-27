@@ -69,7 +69,7 @@ void array_list_print(struct ArrayList* list) {
     fprintf(stdout, "}\n");
 }
 
-void array_list_append(struct ArrayList* list, uint8_t value) {
+void array_list_push(struct ArrayList* list, uint8_t value) {
     array_list_grow(list);
     list->data[list->length] = value;
     list->length += 1;
@@ -97,7 +97,7 @@ void array_list_pop(struct ArrayList* list) {
 int main(void) {
     struct ArrayList list = array_list_new();
     for (uint8_t i = 0; i <= 16; i++) {
-        array_list_append(&list, i);
+        array_list_push(&list, i);
     }
     assert(list.length == 17);
     assert(list.data[0] == 0);
