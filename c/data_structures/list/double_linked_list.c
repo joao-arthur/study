@@ -30,7 +30,7 @@ void double_linked_list_free(struct DoubleLinkedList* list) {
 }
 
 void double_linked_list_print(struct DoubleLinkedList* list) {
-    fprintf(stdout, "DoubleLinkedList { ");
+    fprintf(stdout, "DoubleLinkedList { NULL <-> ");
     struct DoubleLinkedListNode* curr = list->first;
     while (curr != NULL) {
         fprintf(stdout, "%d <-> ", curr->value);
@@ -155,6 +155,11 @@ int main(void) {
     assert(curr->value == 0);
     curr = curr->prev;
     assert(curr == NULL);
+
+    double_linked_list_pop(&list);
+    double_linked_list_pop(&list);
+    double_linked_list_pop(&list);
+    double_linked_list_print(&list);
 
     double_linked_list_free(&list);
     double_linked_list_print(&list);

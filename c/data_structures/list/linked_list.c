@@ -25,20 +25,17 @@ void linked_list_free(struct LinkedList* list) {
         free(node);
         node = next;
     }
+    list->first = NULL;
 }
 
 void linked_list_print(struct LinkedList* list) {
-    if (list == NULL) {
-        fprintf(stdout, "LinkedList { NULL }");
-        return;
-    }
     fprintf(stdout, "LinkedList { ");
     struct LinkedListNode* curr = list->first;
     while (curr != NULL) {
         fprintf(stdout, "%d -> ", curr->value);
         curr = curr->next;
     }
-    fprintf(stdout, "}\n");
+    fprintf(stdout, "NULL }\n");
 }
 
 void linked_list_push(struct LinkedList* list, uint8_t value) {
@@ -84,6 +81,7 @@ int main(void) {
     for (uint8_t i = 0; i <= 16; i++) {
         linked_list_push(&list, i);
     }
+    linked_list_print(&list);
     struct LinkedListNode* curr = list.first;
     assert(curr->value == 0);
     curr = curr->next;
@@ -134,9 +132,9 @@ int main(void) {
     linked_list_pop(&list);
     linked_list_pop(&list);
     linked_list_pop(&list);
+    linked_list_print(&list);
 
     curr = list.first;
-
     assert(curr->value == 0);
     curr = curr->next;
     assert(curr->value == 1);
@@ -146,6 +144,10 @@ int main(void) {
     assert(curr->value == 3);
     curr = curr->next;
     assert(curr == NULL);
+
+    linked_list_free(&list);
+    linked_list_print(&list);
+    assert(list.first == NULL);
 
     return EXIT_SUCCESS;
 }
