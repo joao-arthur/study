@@ -27,10 +27,10 @@ void double_linked_list_push(struct DoubleLinkedList* list, uint8_t value) {
         exit(EXIT_FAILURE);
     }
     data->value = value;
-    data->prev = NULL;
     data->next = NULL;
     if (list->first == NULL) {
         list->first = data;
+        data->prev = NULL;
     } else {
         struct DoubleLinkedListNode* curr = list->first;
         while (curr->next != NULL) {

@@ -2,7 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "app/format.h"
+#include "app/print.h"
 
 const char* format_option_type(enum OptionType type) {
     switch (type) {
@@ -55,9 +55,9 @@ void print_result(struct Result* result) {
     }
 }
 
-void array_list_print(struct ArrayList* list) {
+void print_array_list(struct ArrayList* list) {
     if (list == NULL) {
-        fputs("ArrayList NULL", stdout);
+        fputs("ArrayList (null)", stdout);
     }
     fprintf(stdout, "ArrayList { ");
     for (size_t i = 0; i < list->length; i++) {
@@ -66,12 +66,13 @@ void array_list_print(struct ArrayList* list) {
     fprintf(stdout, "}\n");
 }
 
-void circular_double_linked_list_print(struct CircularDoubleLinkedList* list) {
+void print_circular_double_linked_list(struct CircularDoubleLinkedList* list) {
     if (list == NULL) {
-        fputs("CircularDoubleLinkedList NULL", stdout);
+        fputs("CircularDoubleLinkedList (null)", stdout);
+        return;
     }
     if (list->first == NULL) {
-        fprintf(stdout, "CircularDoubleLinkedList { NULL }\n");
+        fprintf(stdout, "CircularDoubleLinkedList { (null) }\n");
         return;
     }
     fprintf(stdout, "CircularDoubleLinkedList { ");
@@ -86,12 +87,13 @@ void circular_double_linked_list_print(struct CircularDoubleLinkedList* list) {
     fprintf(stdout, "%d }\n", list->first->value);
 }
 
-void circular_linked_list_print(struct CircularLinkedList* list) {
+void print_circular_linked_list(struct CircularLinkedList* list) {
     if (list == NULL) {
-
+        fputs("CircularLinkedList (null)", stdout);
+        return;
     }
     if (list->first == NULL) {
-        fprintf(stdout, "CircularLinkedList { NULL }\n");
+        fprintf(stdout, "CircularLinkedList { (null) }\n");
         return;
     }
     fprintf(stdout, "CircularLinkedList { ");
@@ -106,22 +108,24 @@ void circular_linked_list_print(struct CircularLinkedList* list) {
     fprintf(stdout, "%d }\n", list->first->value);
 }
 
-void double_linked_list_print(struct DoubleLinkedList* list) {
+void print_double_linked_list(struct DoubleLinkedList* list) {
     if (list == NULL) {
-
+        fputs("DoubleLinkedList (null)", stdout);
+        return;
     }
-    fprintf(stdout, "DoubleLinkedList { NULL <-> ");
+    fprintf(stdout, "DoubleLinkedList { (null) <-> ");
     struct DoubleLinkedListNode* curr = list->first;
     while (curr != NULL) {
         fprintf(stdout, "%d <-> ", curr->value);
         curr = curr->next;
     }
-    fprintf(stdout, "NULL }\n");
+    fprintf(stdout, "(null) }\n");
 }
 
-void linked_list_print(struct LinkedList* list) {
+void print_linked_list(struct LinkedList* list) {
     if (list == NULL) {
-
+        fputs("LinkedList (null)", stdout);
+        return;
     }
     fprintf(stdout, "LinkedList { ");
     struct LinkedListNode* curr = list->first;
@@ -129,5 +133,5 @@ void linked_list_print(struct LinkedList* list) {
         fprintf(stdout, "%d -> ", curr->value);
         curr = curr->next;
     }
-    fprintf(stdout, "NULL }\n");
+    fprintf(stdout, "(null) }\n");
 }
